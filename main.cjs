@@ -58,13 +58,15 @@ function arrayCell(v) {
 }
 
 function main() {
-  const files = fs.readdirSync("/input");
+  const inDir = process.env.MAKEFUN_INPUT_DIR || "/input";
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+  const files = fs.readdirSync(inDir);
   let name = files[0];
   for (let i = 0; i < files.length; i++) {
     if (files[i].endsWith(".in")) { name = files[i]; break; }
   }
-  const outPath = "/output/" + name.slice(0, -3) + ".out";
-  const data = JSON.parse(fs.readFileSync("/input/" + name, "utf8"));
+  const outPath = outDir + "/" + name.slice(0, -3) + ".out";
+  const data = JSON.parse(fs.readFileSync(inDir + "/" + name, "utf8"));
   const nRows = data.length;
   if (nRows === 0) {
     fs.writeFileSync(outPath, "\n");
